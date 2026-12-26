@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sA39NaNVCGmJRRWD6SSVu1SyCvkZDzbkMK09EwORzn8='; style-src 'unsafe-inline'; img-src 'self' https://sirxvujcwtbqaihskdxc.supabase.co; media-src https://sirxvujcwtbqaihskdxc.supabase.co; connect-src https://sirxvujcwtbqaihskdxc.supabase.co; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Kanal Paneli</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="apple-touch-icon" href="icon.png"><link rel="icon" type="image/png" href="icon.png"><meta name="apple-mobile-web-app-title" content="Kanal Paneli"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0b0c10"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><link rel="manifest" href="manifest.json">
+<style>
+:root{color-scheme:dark;--bg:#0b0c10;--up:#15171d;--up2:#1f222a;--ink:#f6f4ee;--dim:#a3a6b2;--line:#ffffff17;--gold:#f2c94c;--ok:#6fdb9d;--fix:#ffb45c;--no:#ff8a80;--ig:#ff7fb8;--tt:#62d3e4;--ease:cubic-bezier(.2,.8,.2,1);--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;min-width:0;-webkit-tap-highlight-color:transparent}
+body{font:16px/1.45 -apple-system,system-ui,sans-serif;color:var(--ink);background:var(--bg);overflow-x:clip;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer;touch-action:manipulation}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+h1{font-size:34px;font-weight:780;letter-spacing:-.025em;line-height:1.05}h2{font-size:20px;font-weight:700;letter-spacing:-.01em;margin:32px 0 12px}
+.dim{color:var(--dim)}.ok{color:var(--ok)}.fix,.warn{color:var(--fix)}.no{color:var(--no)}.ig{color:var(--ig)}.tt{color:var(--tt)}.num{font-variant-numeric:tabular-nums}
+#amb{position:fixed;inset:-15%;z-index:-2;opacity:.55;filter:blur(70px) saturate(1.5);background-size:cover;background-position:50% 25%}
+#shade{position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,#0b0c1040,#0b0c10d9 58%,#0b0c10)}
+main{padding:calc(var(--st) + 22px) 18px calc(var(--sb) + 170px);max-width:640px;margin:auto}
+.x{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:0 18px;scroll-padding:18px;scroll-snap-type:x proximity}.x::-webkit-scrollbar{display:none}.x>*{flex:none;scroll-snap-align:start}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:99px;background:#ffffff1f;font-weight:650;text-align:center}.btn:active,.p:active{transform:scale(.97)}.btn.main{background:var(--gold);color:#17140a}.btn.sel{background:var(--ink);color:var(--bg)}
+.btn[disabled]{opacity:.5}.wide{width:100%}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(5,1fr);padding:8px 6px calc(var(--sb) + 8px);background:#0d0e13eb;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-top:1px solid var(--line)}
+nav button{position:relative;display:grid;justify-items:center;gap:2px;font-size:13px;color:var(--dim);padding:4px 0;min-height:48px}nav svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}nav .on{color:var(--gold);font-weight:650}
+nav i{position:absolute;top:0;left:54%;font:700 12px/18px -apple-system,sans-serif;min-width:18px;padding:0 4px;border-radius:9px;background:var(--ink);color:var(--bg);text-align:center}
+.p{position:relative;display:block;width:100%;aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:var(--up2);box-shadow:0 10px 26px #0007}
+.p img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.p:after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px #ffffff1f}
+.p b{position:absolute;inset:0;display:grid;place-items:center;padding:10px;text-align:center;color:var(--dim)}
+.tag{position:absolute;left:8px;bottom:8px;z-index:1;font-size:13px;font-weight:650;padding:3px 10px;border-radius:99px;background:#0b0c10d9}
+.cap{margin-top:9px;font-weight:640;line-height:1.25;font-size:15px}.cap span{display:block;font-weight:400;font-size:13px;color:var(--dim);margin-top:2px}.cap .ok{color:var(--ok)}.cap .fix{color:var(--fix)}
+.hero{display:grid;justify-items:center;text-align:center;margin-top:16px}.hero .x{width:calc(100% + 36px);scroll-snap-type:x mandatory;gap:14px;padding:6px 21% 14px;scroll-padding:21%}.hero .x>*{width:100%;scroll-snap-align:center}.hero .p{border-radius:22px}
+.hero h1{margin:8px 0 6px}.hero .btn{margin-top:16px}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.slot{position:relative;display:block;width:100%;height:150px;border-radius:14px;overflow:hidden;background:#ffffff12;font-size:13px}.slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 14%}
+.slot>em{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;font-style:normal;color:var(--dim);padding:6px;line-height:1.3}.slot>em b{font-size:26px;font-weight:300;line-height:1.1;color:var(--ink)}
+.slot .t{position:absolute;inset:auto 0 0;padding:34px 9px 8px;background:linear-gradient(#0000,#000000e0 55%);font-weight:660;line-height:1.2;font-size:14px}.slot .t span{display:block;font-size:13px;font-weight:560;margin-top:2px}
+.slot.past{opacity:.45}.slot.aim{box-shadow:inset 0 0 0 2px var(--gold)}.when{font-weight:640;font-size:14px;color:var(--dim);margin-bottom:6px}
+.day{margin-top:24px}.day h3{font-size:17px;font-weight:680;margin-bottom:9px}.day h3 span{color:var(--dim);font-weight:400;margin-left:6px}.day.now h3{color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px;margin-top:18px}
+.chips{gap:8px;margin-top:14px}.chips button{min-height:44px;padding:0 16px;border-radius:99px;background:#ffffff14;color:var(--dim)}.chips .on{background:var(--ink);color:var(--bg);font-weight:660}
+input.q{width:100%;height:46px;border:0;border-radius:14px;background:#ffffff14;color:var(--ink);font:inherit;padding:0 16px;margin-top:14px}input::placeholder,textarea::placeholder{color:var(--dim)}
+.li{display:flex;gap:14px;align-items:center;width:100%;padding:12px 0;border-top:1px solid var(--line)}.li>div{flex:1}.li img,.li .ni{width:42px;height:74px;object-fit:cover;border-radius:7px;background:var(--up2)}
+.meter{position:relative;height:9px;border-radius:5px;background:#ffffff14;margin-top:7px}.meter i{position:absolute;inset:0 auto 0 0;border-radius:5px;background:var(--c)}.meter u{position:absolute;top:-3px;bottom:-3px;width:2px;background:#ffffff80}
+.spot{display:grid;grid-template-columns:38% 1fr;gap:16px;align-items:end;margin-top:20px}.facts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;font-size:14px}.facts b{display:block;font-size:21px}
+.tp{border-radius:22px;padding:22px;background:var(--c);color:#14120b;margin-top:14px}.tp q{quotes:none;display:block;font-size:25px;font-weight:780;line-height:1.1;letter-spacing:-.02em;margin:8px 0 10px}.act{display:flex;gap:8px;margin-top:16px}.tp .btn{background:#0000001f}.tp .btn.sel{background:#14120b;color:#fff}
+#room{position:fixed;inset:0;z-index:10;background:var(--bg);display:none;overflow:auto;overscroll-behavior:contain;padding:calc(var(--st) + 10px) 16px calc(var(--sb) + 20px)}#room.on{display:block}#room>div{max-width:520px;margin:auto}
+#room header{display:flex;align-items:center;gap:12px;margin-bottom:10px}#room header div{flex:1}#room header b{display:block;font-size:20px;line-height:1.15}
+#room video{display:block;margin:auto;height:58vh;height:58svh;max-width:100%;aspect-ratio:9/16;border-radius:20px;background:#000;object-fit:contain}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 10px}.vs button{min-height:54px;border-radius:17px;background:#ffffff1a;font-weight:680;text-align:center;font-size:15px}.vs .ok.sel{background:var(--ok);color:#06180d}.vs .fix.sel{background:var(--fix);color:#1d1003}.vs .no.sel{background:var(--no);color:#220605}
+textarea{display:block;width:100%;border:0;border-radius:16px;background:#ffffff14;color:var(--ink);font:inherit;padding:13px 16px;resize:none;margin-bottom:10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#sheet{position:fixed;inset:0;z-index:12;background:#05060999;display:none;align-items:flex-end}#sheet.on{display:flex}#sheet>div{width:100%;max-width:640px;margin:0 auto;max-height:82vh;overflow:auto;overscroll-behavior:contain;background:#191b22;border-radius:26px 26px 0 0;padding:22px 18px calc(var(--sb) + 22px)}#sheet h2{margin:0 0 4px}#sheet .btn{margin-top:10px}
+#bar{position:fixed;left:12px;right:12px;bottom:calc(var(--sb) + 76px);z-index:6;max-width:616px;margin:auto;display:none;align-items:center;gap:12px;background:var(--ink);color:var(--bg);border-radius:20px;padding:10px 10px 10px 18px;box-shadow:0 14px 40px #000a;line-height:1.25;font-size:15px}#bar.on{display:flex}#bar div{flex:1}#bar .btn{background:var(--bg);color:var(--ink);min-height:44px}
+#msg{position:fixed;left:50%;top:calc(var(--st) + 12px);transform:translate(-50%,-160px);z-index:20;background:var(--ink);color:var(--bg);font-weight:620;font-size:15px;padding:12px 18px;border-radius:18px;transition:transform .35s var(--ease);width:max-content;max-width:calc(100vw - 32px)}#msg.on{transform:translate(-50%,0)}
+@media(min-width:560px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero .x{padding-inline:32%;scroll-padding:32%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#in{max-width:380px;margin:18vh auto 0;display:grid;gap:12px}#in img{width:76px;border-radius:18px;margin-bottom:8px}#in input{height:52px;border:0;border-radius:14px;background:#ffffff14;color:var(--ink);font:inherit;font-size:17px;padding:0 16px;width:100%}#in .btn{text-align:center}#in p{min-height:1.4em}body.out nav{display:none}
+</style></head><body>
+<div id="amb"></div><div id="shade"></div>
+<main id="m"><h1>Kanal Paneli</h1><p class="dim" style="margin-top:10px" id="wait">Yükleniyor…</p></main>
+<div id="bar" role="status"></div><nav aria-label="Bölümler"></nav>
+<div id="room" role="dialog" aria-label="İzle"></div><div id="sheet" role="dialog" aria-label="Seçenekler"></div><div id="msg" role="status"></div>
+<script>{
+const $=s=>document.querySelector(s),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const nf=n=>typeof n==='number'?n.toLocaleString('tr-TR'):'–',mul=x=>x.toLocaleString('tr-TR',{maximumFractionDigits:x<10?1:0})+' katı';
+const T=['18:00','21:00','00:00'],DN=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'],MN=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+const V={ok:['Beğendim','ok'],fix:['Düzeltilsin','fix'],no:['Olmaz','no']};
+/* M = what the Mac last sent. ED = his changes on the phone that the Mac has not taken yet. Every view is M with ED on top. */
+let M=null,ED={},SENT=1/0,view='bugun',filt='bekleyen',kind='hepsi',find='',plat='tt',rs='yeni',sel=null,cur=null,order=[],move=null,thread=null,hero=null;
+const p2=n=>String(n).padStart(2,'0'),key=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+/* slots are Istanbul time, also when the phone is abroad */
+const ts=k=>Date.parse(k.replace(' ','T')+':00+03:00'),ist=()=>{const d=new Date(Date.now()+(180+new Date().getTimezoneOffset())*6e4);return d};
+const today=()=>{const d=ist();if(d.getHours()<3)d.setDate(d.getDate()-1);d.setHours(12,0,0,0);return d};
+const slotKey=(d,t)=>{const x=new Date(d);if(t==='00:00')x.setDate(x.getDate()+1);return key(x)+' '+t};
+const at=k=>{const d=new Date(k.slice(0,10)+'T12:00'),n=k.slice(11)==='00:00';if(n)d.setDate(d.getDate()-1);return(key(d)===key(today())?(n?'bu gece':'bugün'):d.getDate()+' '+MN[d.getMonth()]+(n?' gecesi':''))+' '+k.slice(11)};
+const past=k=>ts(k)<Date.now(),S=()=>M.stock||[],byId=id=>S().find(s=>s.id===id);
+const hash=s=>{let a=5381,b=52711;for(const c of new TextEncoder().encode(s)){a=(a*33^c)>>>0;b=(b*31^c)>>>0}return a.toString(36)+b.toString(36)};
+const eid=(k,key)=>k+'-'+hash(key),ed=(k,key)=>ED[eid(k,key)];
+const macVal=(k,key)=>(k==='plan'?M.plan?.slots?.[key]:k==='verdict'?M.dec?.verdicts?.[key]?.v:k==='note'?(M.dec?.verdicts?.[key]?.note||M.dec?.notes?.[key]):M.dec?.topics?.[key]?.v)||null;
+const val=(k,key)=>{const e=ed(k,key);return e?e.v:macVal(k,key)};
+const ver=id=>val('verdict',id),slotId=k=>val('plan',k);
+const slots=()=>{const o={...(M.plan?.slots||{})};for(const e of Object.values(ED))if(e.k==='plan'){if(e.v)o[e.key]=e.v;else delete o[e.key]}return o};
+const inPlan=id=>Object.entries(slots()).find(([k,i])=>i===id&&ts(k)>Date.now()-864e5)?.[0],planned=id=>Object.entries(slots()).find(([k,i])=>i===id&&!past(k))?.[0];
+const pend=()=>S().filter(s=>!ver(s.id)&&!inPlan(s.id));
+const qAt=k=>(M.d.queue||[]).find(q=>{const w=String(q.when||'');return w.slice(0,10)+' '+w.slice(11,16)===k});
+const chk=s=>{const k=inPlan(s.id);return s.hold||!k||(s.by&&k.slice(0,10)>=s.by)?s.check:''};
+const stat=(s,k)=>s.hold?['fix','Önce: '+s.check]:ed('plan',k)?['warn','İşleniyor']:M.post?.cloud?.[k]===s.id?['ok','Bulutta hazır']:['dim','Buluta kuruluyor'];
+const img=(dir,id)=>{const u=U(dir+'/'+id+'.jpg');return u?`<img src="${E(u)}" alt="" loading="lazy">`:''};
+const poster=(s,a='',x='')=>`<button class="p" ${a||`data-watch="${E(s.id)}"`} aria-label="${E(s.title)}"><b>${E(s.title)}</b>${img('covers',s.id)}${x}</button>`;
+const amb=u=>{$('#amb').style.backgroundImage=u?`url("${u}")`:''},cov=id=>U('covers/'+id+'.jpg');
+const say=t=>{const m=$('#msg');m.textContent=t;m.classList.add('on');clearTimeout(say.t);say.t=setTimeout(()=>m.classList.remove('on'),3200)};
+const ago=t=>{const m=Math.round((Date.now()-t)/6e4);return m<2?'az önce':m<60?m+' dakika önce':m<1440?Math.floor(m/60)+' saat önce':Math.floor(m/1440)+' gün önce'};
+/* one document per thing he changed; changing it back removes it */
+const busy={};
+const put=async(k,key,v)=>{v=v||null;const id=eid(k,key),was=macVal(k,key),same=v===was,had=ED[id];
+ if(same){if(!had)return;delete ED[id]}else ED[id]={k,key,v,was,at:Date.now()};draw(true);wr++;
+ busy[id]=(busy[id]||Promise.resolve()).then(()=>same?rest('DELETE','edits?id=eq.'+id):rest('POST','edits?on_conflict=id',{id,data:{k,key,v,was,at:Date.now()}})).finally(()=>{wr--}).catch(()=>{if(had)ED[id]=had;else delete ED[id];draw(true);say('Kaydedilemedi. İnternetini kontrol edip yeniden dene.')});return busy[id]};
+const asleep=()=>M&&Date.now()-M.at>25*6e4;
+const bar=()=>{const n=Object.keys(ED).length,b=$('#bar');b.classList.toggle('on',!!(move||n));
+ b.innerHTML=move?`<div><b>${E(byId(move.id)?.title)}</b><br>Takvimde bir saate dokun</div><button class="btn" data-cancel>Vazgeç</button>`:n?`<div><b>${n} değişiklik</b> ${asleep()?'kaydedildi, Mac açılınca işlenir':'Mac\u2019e gidiyor'}</div>`:''};
+const rows=()=>{const m={};for(const[k,l]of[['ig',M.d.igAll],['tt',M.d.ttAll]])for(const r of l||[]){const x=m[r.title]||(m[r.title]={key:r.title,title:r.title.replace(/ \(.*\)$/,''),posted:r.posted||''});x[k]=r}
+ return Object.values(m).map(x=>{for(const k of['ig','tt'])x['x'+k]=x[k]?.views!=null&&M.d.normal?.[k]?x[k].views/M.d.normal[k]:null;x.best=Math.max(x.xig||0,x.xtt||0);return x}).sort((a,b)=>a.posted<b.posted?1:-1)};
+const pc=x=>M.posted?.[x.key],pimg=x=>pc(x)?img('posted',pc(x)):'',mood=x=>x.best>=3?['Hit','ok']:x.best>=1.3?['Normalin üstünde','ok']:x.best>=.7?['Normal','dim']:['Normalin altında','fix'];
+const slot=k=>{const q=qAt(k),id=slotId(k),s=byId(id),e=ed('plan',k);
+ if(past(k)){const n=M.post?.done?.[k];return `<div class="slot past"><em>${n?E(n)+'<br>Paylaşıldı':s?E(s.title)+'<br>Bekliyor':'Geçti'}</em></div>`}
+ if(q&&!s&&!e){const o=S().find(z=>z.title===q.title);return `<div class="slot">${o?img('covers',o.id):''}<div class="t">${E(q.title)}<span class="ok">Zamanlandı</span></div></div>`}
+ if(s){const t=stat(s,k);return `<button class="slot ${move?'aim':''}" data-slot="${k}">${img('covers',s.id)}<div class="t">${E(s.title)}<span class="${t[0]}">${E(t[1])}</span></div></button>`}
+ return `<button class="slot ${move?'aim':''}" data-slot="${k}"><em>${e?`${E(byId(e.was)?.title)}<br>${'çıkarılıyor'}`:`<b>+</b>${move?'Buraya':'Video seç'}`}</em></button>`};
+const curve=()=>{const d=(M.d.days||[]).slice(-14);if(d.length<2)return '';const W=350,H=140,mx=Math.max(...d.map(x=>x.v),1),X=i=>6+i*(W-12)/(d.length-1),Y=v=>H-24-v/mx*(H-48),P=d.map((x,i)=>[X(i),Y(x.v)]),L=P.at(-1),i=d.findIndex(x=>x.v===mx);
+ const path=P.map((p,i)=>i?`C${(P[i-1][0]+p[0])/2} ${P[i-1][1]} ${(P[i-1][0]+p[0])/2} ${p[1]} ${p[0]} ${p[1]}`:`M${p[0]} ${p[1]}`).join('');
+ return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Instagram günlük izlenme" font-size="13" fill="#a3a6b2"><defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#ff7fb8" stop-opacity=".45"/><stop offset="1" stop-color="#ff7fb8" stop-opacity="0"/></linearGradient></defs><path d="${path}L${L[0]} ${H-22}L6 ${H-22}Z" fill="url(#g)"/><path d="${path}" fill="none" stroke="#ff7fb8" stroke-width="3" stroke-linecap="round"/><circle cx="${L[0]}" cy="${L[1]}" r="5" fill="#fff"/>${i<d.length-1?`<text x="${P[i][0]}" y="${P[i][1]-9}" text-anchor="${i<2?'start':'middle'}">${nf(mx)}</text>`:''}${d.map((x,j)=>j%3===(d.length-1)%3?`<text x="${X(j)}" y="${H-4}" text-anchor="${j===d.length-1?'end':j?'middle':'start'}">${+x.d.slice(8)}</text>`:'').join('')}</svg>`};
+const list=()=>S().filter(s=>(filt==='bekleyen'?!ver(s.id)&&!inPlan(s.id):filt==='hepsi'||ver(s.id)===filt)&&(kind==='hepsi'||s.kind===kind)&&s.title.toLocaleLowerCase('tr').includes(find.toLocaleLowerCase('tr')));
+const grid=L=>L.map(s=>{const v=V[ver(s.id)],k=planned(s.id);return `<div>${poster(s,'',v?`<span class="tag ${v[1]}">${v[0]}</span>`:'')}<div class="cap">${E(s.title)}${k?`<span class="${stat(s,k)[0]}">${at(k)}</span>`:s.check?`<span class="fix">${E(s.check)}</span>`:''}</div></div>`}).join('')||`<p class="dim">${find?'Bu adla video yok.':'Burada video kalmadı.'}</p>`;
+const warns=()=>{const o=[],k=Object.keys(slots()).filter(x=>!past(x)&&byId(slotId(x))).sort();k.forEach((a,i)=>{const s=byId(slotId(a)),n=k[i+1]&&byId(slotId(k[i+1]));if(/^(fix|no)$/.test(ver(s.id)))o.push(`${s.title} için "${V[ver(s.id)][0]}" demiştin ama takvimde.`);if(chk(s))o.push(`${s.title}, ${at(a)}: ${s.check}`);if(n&&n.kind==='food'&&s.kind==='food')o.push(`${s.title} ve ${n.title} arka arkaya, ikisi de yemek.`)});return o};
+const refused=()=>(M.refused||[]).map(r=>`<p class="warn" style="margin-top:12px">${E(r)}</p>`).join('');
+const heroCap=s=>{const k=planned(s.id);return `<h1>${E(s.title)}</h1><p class="${chk(s)?'warn':'dim'}">${k?E(at(k)):E(s.check||'Kararını bekliyor')}</p>`};
+const views={
+bugun(){const d=today(),n=pend().length,F=[...pend()].sort((a,b)=>!!b.check-!!a.check).slice(0,8),f=F.find(s=>s.id===hero)||F[0];amb(f&&cov(f.id));hero=f?.id;const ln=(M.d.days||[]).at(-1);
+ return `<p class="dim">Mac'ten ${ago(M.at)} geldi</p><h1>${DN[d.getDay()]}, ${d.getDate()} ${MN[d.getMonth()]}</h1>${refused()}
+ <h2 style="margin-top:22px">Bu akşam</h2><div class="row">${T.map(t=>`<div><div class="when">${t}</div>${slot(slotKey(d,t))}</div>`).join('')}</div>
+ ${f?`<h2>${n} video kararını bekliyor</h2><section class="hero" style="margin-top:0"><div class="x" id="hx">${F.map(s=>poster(s)).join('')}</div><div id="hc">${heroCap(f)}</div><button class="btn main wide" data-watch="${E(f.id)}" id="hb">İzle ve karar ver</button></section>`:''}
+ <h2 style="margin-bottom:2px">Instagram izlenmesi</h2>${ln?`<p class="dim">${+ln.d.slice(8)} ${MN[+ln.d.slice(5,7)-1]}: <b style="color:var(--ink)">${nf(ln.v)}</b></p>`:''}${curve()}
+ <h2>Son paylaşımlar</h2><div class="x">${rows().slice(0,10).map(x=>`<div style="width:132px"><button class="p" data-res="${E(x.key)}" aria-label="${E(x.title)}"><b>${E(x.title)}</b>${pimg(x)}${x.best>=1.3?`<span class="tag ok">${mood(x)[0]}</span>`:''}</button><div class="cap">${E(x.title)}<span class="num">IG ${nf(x.ig?.views)}, TT ${nf(x.tt?.views)}</span></div></div>`).join('')}</div><button class="btn wide" data-out style="margin-top:28px">Çıkış yap</button>`},
+stok(){const n=f=>S().filter(s=>f==='bekleyen'?!ver(s.id)&&!inPlan(s.id):f==='hepsi'||ver(s.id)===f).length,L=list();amb(L[0]&&cov(L[0].id));
+ return `<h1>Stok</h1><p class="dim" style="margin-top:4px">${S().length} hazır video</p><div class="x chips">${[['bekleyen','Bekleyen'],['ok','Beğendim'],['fix','Düzeltilsin'],['no','Olmaz'],['hepsi','Hepsi']].map(([k,t])=>`<button class="${filt===k?'on':''}" data-filt="${k}">${t} ${n(k)}</button>`).join('')}</div><div class="x chips" style="margin-top:8px">${[['hepsi','Tümü'],['food','Yemek'],['tech','Teknoloji'],['other','Diğer']].map(([k,t])=>`<button class="${kind===k?'on':''}" data-kind="${k}">${t}</button>`).join('')}</div><input class="q" id="find" type="search" placeholder="Video ara" aria-label="Video ara" value="${E(find)}"><div class="grid">${grid(L)}</div>`},
+takvim(){const d0=today(),w=warns();const f=byId(Object.entries(slots()).filter(([k])=>!past(k)).sort()[0]?.[1]);amb(f&&cov(f.id));
+ return `<h1>Takvim</h1><p class="${w.length?'warn':'dim'}" style="margin-top:6px">${E(w[0]||'Takvime koyduğun video o saatte Instagram ve TikTok\'ta paylaşılır.')}</p>${refused()}${[...Array(7)].map((_,i)=>{const d=new Date(d0);d.setDate(d.getDate()+i);return `<section class="day ${i?'':'now'}"><h3>${i?DN[d.getDay()]:'Bugün'}<span>${d.getDate()} ${MN[d.getMonth()]}</span></h3><div class="row">${T.map(t=>`<div><div class="when">${t}</div>${slot(slotKey(d,t))}</div>`).join('')}</div></section>`}).join('')}`},
+sonuc(){const A=rows(),R=rs==='yeni'?A:[...A].sort((a,b)=>(b['x'+plat]||0)-(a['x'+plat]||0)),x=A.find(r=>r.key===sel)||[...A].sort((a,b)=>b.best-a.best)[0];if(!x)return '<h1>Henüz sonuç yok</h1>';const m=mood(x),CAP=4.5;amb(pc(x)?U('posted/'+pc(x)+'.jpg'):'');
+ return `<h1>Sonuçlar</h1><section class="spot"><div class="p"><b>${E(x.title)}</b>${pimg(x)}</div><div><p class="${m[1]}" style="font-weight:650">${m[0]}${x.best>=1.3?', '+mul(x.best):''}</p><h1 style="font-size:27px;margin-top:3px">${E(x.title)}</h1><div class="facts num"><div><b class="ig">${nf(x.ig?.views)}</b>Instagram</div><div><b class="tt">${nf(x.tt?.views)}</b>TikTok</div><div><b>${nf((x.ig?.likes||0)+(x.tt?.likes||0))}</b>beğeni</div>${x.ig?.watch?`<div><b>${nf(x.ig.watch)} sn</b>izleme</div>`:''}</div></div></section>
+ <div class="act">${[['ig','Instagram'],['tt','TikTok']].map(([k,n])=>/^https:/.test(x[k]?.url)?`<a class="btn" style="flex:1;color:inherit;text-decoration:none" target="_blank" rel="noopener" href="${E(x[k].url)}">${n}</a>`:'').join('')}</div>
+ <div class="x chips" style="margin-top:28px">${[['tt','TikTok'],['ig','Instagram']].map(([k,t])=>`<button class="${plat===k?'on':''}" data-plat="${k}">${t}</button>`).join('')}${[['yeni','En yeni'],['iyi','En iyi']].map(([k,t])=>`<button class="${rs===k?'on':''}" data-rs="${k}">${t}</button>`).join('')}</div><p class="dim" style="margin:12px 0;font-size:14px">Normalimiz ${nf(Math.round(M.d.normal?.[plat]||0))} izlenme. İlk çizgi normal, ikinci çizgi hit (3 katı).</p>
+ ${R.map(r=>`<button class="li" data-res="${E(r.key)}">${pimg(r)||'<span class="ni"></span>'}<div><b>${E(r.title)}</b><span class="num" style="float:right">${nf(r[plat]?.views)}</span><div class="meter" style="--c:var(--${r['x'+plat]>=3?'gold':plat})"><i style="width:${Math.min(r['x'+plat]||0,CAP)/CAP*100}%"></i><u style="left:${100/CAP}%"></u><u style="left:${300/CAP}%"></u></div></div></button>`).join('')}`},
+konular(){amb('');const C=['#f2c94c','#ff9ec4','#8fd3ff','#9be8b4','#ffb27a','#cdb8ff'],A=M.d.topics||[],top=A.filter(t=>/Seçtik|araştırma/.test(t.g)),rest=A.filter(t=>!top.includes(t)),bt=t=>[['ok','Sıraya al','Sırada'],['no','Olmaz','Olmaz']].map(([v,a,b])=>{const o=val('topic',t.t)===v;return `<button class="btn ${o?'sel':''}" aria-pressed="${o}" data-topic="${E(t.t)}" data-v="${v}">${o?b:a}</button>`}).join('');
+ return `<h1>Konular</h1><p class="dim" style="margin-top:6px">Sıraya aldıklarını önce yaparım. Üretim, sen sohbette başla deyince başlar.</p>${top.map((t,i)=>`<article class="tp" style="--c:${C[i%6]}"><b>${E(t.t)}</b><q lang="en">${E(t.q||t.t)}</q><p>${E(t.s)}</p><div class="act">${bt(t)}</div></article>`).join('')}${rest.length?`<h2>Kenarda duranlar</h2>${rest.map(t=>`<div class="li" style="display:block"><b>${E(t.t)}</b>${t.s||t.q?`<p class="dim">${E(t.s||t.q)}</p>`:''}<div class="act" style="margin-top:10px">${bt(t)}</div></div>`).join('')}`:''}`}};
+const I={bugun:'<path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/>',stok:'<rect x="3" y="5" width="8" height="14" rx="2"/><path d="M14 6l5 1a2 2 0 011.5 2.300l-1.500 8a2 2 0 01-2.300 1.500L14 18"/>',takvim:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 2.500v4M16 2.500v4"/>',sonuc:'<path d="M5 20v-7M12 20V4M19 20v-10"/>',konular:'<path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.500 10.900V15h7v-1.100A6 6 0 0012 3z"/>'};
+const nav=()=>{$('nav').innerHTML=[['bugun','Bugün'],['stok','Stok'],['takvim','Takvim'],['sonuc','Sonuçlar'],['konular','Konular']].map(([k,t])=>`<button class="${view===k?'on':''}" ${view===k?'aria-current="page"':''} data-go="${k}"><svg viewBox="0 0 24 24">${I[k]}</svg>${t}${k==='stok'&&M&&pend().length?`<i>${pend().length}</i>`:''}</button>`).join('')};
+function draw(still){nav();if(!M)return;const f=document.activeElement?.id==='find',xs=[...document.querySelectorAll('main .x')].map(e=>e.scrollLeft);if(f&&still){$('.grid').innerHTML=grid(list());bar();return}
+ const y=scrollY;$('#m').innerHTML=views[view]();scrollTo(0,still?y:0);if(still)document.querySelectorAll('main .x').forEach((e,i)=>e.scrollLeft=xs[i]||0);bar();
+ const h=$('#hx');if(h)h.onscroll=()=>{clearTimeout(h.t);h.t=setTimeout(()=>{const c=h.scrollLeft+h.clientWidth/2,b=[...h.children].reduce((a,b)=>Math.abs(b.offsetLeft+b.offsetWidth/2-c)<Math.abs(a.offsetLeft+a.offsetWidth/2-c)?b:a),s=byId(b.dataset.watch);if(s&&s.id!==hero){hero=s.id;$('#hc').innerHTML=heroCap(s);$('#hb').dataset.watch=s.id;amb(cov(s.id))}},90)}}
+const go=v=>{if(!views[v])return;view=v;draw()};
+/* watching */
+const room=()=>{const s=byId(cur),i=order.indexOf(cur),k=planned(cur),v=ver(cur);$('#room').innerHTML=`<div><header><div><b>${E(s.title)}</b><span class="${chk(s)?'warn':'dim'}" style="font-size:14px">${E(k?'Takvimde: '+at(k):chk(s)||`${i+1} / ${order.length}`)}</span></div><button class="btn" data-close>Kapat</button></header>
+ <video poster="${E(cov(s.id))}" controls playsinline preload="auto"></video>
+ <div class="vs">${Object.entries(V).map(([a,[t,c]])=>`<button class="${c} ${v===a?'sel':''}" aria-pressed="${v===a}" data-verdict="${a}">${t}</button>`).join('')}</div>
+ <textarea id="note" rows="2" placeholder="Not yaz: neyi değiştirelim?" aria-label="Not">${E(val('note',cur))}</textarea>
+ <div class="two"><button class="btn" data-place>${k?'Saatini değiştir':'Takvime koy'}</button><button class="btn" data-next>${i<order.length-1?'Sonraki video':'Bitir'}</button></div></div>`;
+ const vd=$('#room video');sign1('v/'+s.id+'.mp4').then(u=>{if(cur!==s.id)return;vd.src=u;vd.play().catch(()=>{})}).catch(()=>{if(cur!==s.id)return;const p=document.createElement('p');p.className='dim';p.style.cssText='text-align:center;margin-top:8px';p.textContent='Video açılamadı. İnternetini kontrol edip yeniden dene.';vd.after(p)});
+ $('#room').classList.add('on');$('#room').scrollTop=0;document.body.style.overflow='hidden'};
+const watch=id=>{if(!byId(id))return;order=(view==='stok'?list():pend()).map(s=>s.id);if(!order.includes(id))order=[id,...order];cur=id;room()};
+const note=()=>{const t=$('#note');if(!t||!cur)return;const x=t.value.trim();if(x!==(val('note',cur)||''))put('note',cur,x)};
+const shut=()=>{note();cur=null;$('#room').innerHTML='';$('#room').classList.remove('on');document.body.style.overflow='';draw(true)};
+const next=()=>{note();const i=order.indexOf(cur)+1;if(i>=order.length)return shut();cur=order[i];room()};
+/* calendar */
+const place=(k,id)=>{const from=planned(id),o=slotId(k);if(from===k)return;if(from)put('plan',from,o);put('plan',k,id);const soon=ts(k)-Date.now()<30*6e4;say(`${byId(id).title}: ${at(k)}${soon?'. Az kaldı, yetişmeyebilir':''}`)};
+const sheet=h=>{$('#sheet').innerHTML=`<div>${h}</div>`;$('#sheet').classList.add('on')},off=()=>$('#sheet').classList.remove('on');
+const picker=k=>{const L=S().filter(s=>ver(s.id)!=='no'&&!planned(s.id)).sort((a,b)=>(ver(b.id)==='ok')-(ver(a.id)==='ok'));sheet(`<h2>${at(k)}</h2><p class="dim">Bu saate hangi video?</p><div class="row" style="margin-top:16px;gap:16px 10px">${L.map(s=>`<div>${poster(s,`data-put="${E(s.id)}" data-k="${k}"`,ver(s.id)==='ok'?'<span class="tag ok">Beğendim</span>':'')}<div class="cap" style="font-size:14px">${E(s.title)}</div></div>`).join('')}</div>`)};
+const options=k=>{const s=byId(slotId(k));sheet(`<h2>${E(s.title)}</h2><p class="${stat(s,k)[0]}">${E(at(k)+', '+stat(s,k)[1])}</p><button class="btn wide" data-watch="${E(s.id)}">İzle</button><button class="btn wide" data-move="${E(s.id)}">Başka saate taşı</button><button class="btn wide no" data-rm="${k}">Takvimden çıkar</button>`)};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b){if(e.target.id==='sheet')off();return}const d=b.dataset;
+ if('go'in d){move=null;go(d.go)}else if('watch'in d){off();watch(d.watch)}else if('close'in d)shut();else if('next'in d)next();
+ else if('verdict'in d){const id=cur,v=d.verdict,was=ver(id);note();put('verdict',id,was===v?null:v);if(was===v||(v==='fix'&&!$('#note').value.trim())){room2();if(was!==v){$('#note').focus()}return}say(byId(id).title+': '+V[v][0]);room2();setTimeout(()=>{if(cur===id)next()},350)}
+ else if('place'in d){const id=cur;shut();move={id};go('takvim')}else if('move'in d){off();move={id:d.move};go('takvim')}else if('cancel'in d){move=null;draw(true)}
+ else if('slot'in d){if(move){const id=move.id;move=null;planned(id)===d.slot?draw(true):place(d.slot,id)}else slotId(d.slot)?options(d.slot):picker(d.slot)}
+ else if('put'in d){off();place(d.k,d.put)}else if('rm'in d){off();const c=M.post?.cloud?.[d.rm];put('plan',d.rm,null);say(c?'Takvimden çıkıyor. Mac işleyene kadar bu saat kurulu kalır':'Takvimden çıkacak')}
+ else if('out'in d)out();else if('filt'in d){filt=d.filt;draw(true)}else if('kind'in d){kind=d.kind;draw(true)}else if('res'in d){sel=d.res;go('sonuc')}else if('plat'in d){plat=d.plat;draw(true)}else if('rs'in d){rs=d.rs;draw(true)}
+ else if('topic'in d)put('topic',d.topic,val('topic',d.topic)===d.v?null:d.v)});
+const room2=()=>document.querySelectorAll('.vs button').forEach(x=>{const o=ver(cur)===x.dataset.verdict;x.classList.toggle('sel',o);x.ariaPressed=o});
+document.addEventListener('input',e=>{if(e.target.id==='find'){find=e.target.value;$('.grid').innerHTML=grid(list())}});
+document.addEventListener('focusout',e=>{if(e.target.id==='note')note()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#sheet').classList.contains('on'))off();else if(cur)shut()}});
+document.addEventListener('error',e=>{if(e.target.tagName==='IMG')e.target.remove()},true);
+/* private side: every call carries his login; the server refuses everybody else */
+const API='https://sirxvujcwtbqaihskdxc.supabase.co',PUB='sb_publishable_UqE86J-iVIVZ-UWmKDjtUg_6Uf4iULH';
+let A=JSON.parse(localStorage.getItem('kp')||'null'),wr=0,SG={},stamp='',ref=null;
+const keep=j=>{A=j?{a:j.access_token,r:j.refresh_token,x:Date.now()+(j.expires_in-90)*1e3}:null;A?localStorage.setItem('kp',JSON.stringify(A)):localStorage.removeItem('kp')};
+const auth=async(p,b)=>{const r=await fetch(API+'/auth/v1/'+p,{method:'POST',headers:{apikey:PUB,'content-type':'application/json'},body:JSON.stringify(b)}),j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(Error(j.error_code||j.code||r.status),{status:r.status});return j};
+const tok=async()=>{if(!A)throw Error('out');if(Date.now()>A.x){ref=ref||auth('token?grant_type=refresh_token',{refresh_token:A.r}).then(keep,e=>{if(e.status>=400&&e.status<500&&e.status!==429){keep(null);login('Yeniden giriş yap.')}throw e}).finally(()=>{ref=null});await ref}return A.a};
+const call=async(m,p,b,h={})=>{const t=await tok(),r=await fetch(API+p,{method:m,cache:'no-store',headers:{apikey:PUB,authorization:'Bearer '+t,...(b?{'content-type':'application/json'}:{}),...h},body:b?JSON.stringify(b):undefined});if(!r.ok)throw Error(r.status);const x=await r.text();return x?JSON.parse(x):null};
+const rest=(m,p,b)=>call(m,'/rest/v1/'+p,b,m==='POST'?{prefer:'resolution=merge-duplicates,return=minimal'}:{});
+const U=p=>SG[p]?.u||'';
+const sign=async()=>{const F=M.files||{},now=Date.now(),L=Object.keys(F).filter(p=>!p.startsWith('v/')&&!(SG[p]&&SG[p].s===F[p]&&SG[p].x>now));if(!L.length)return;const R=await call('POST','/storage/v1/object/sign/panel',{expiresIn:43200,paths:L});for(const r of R)if(r.signedURL)SG[r.path]={u:API+'/storage/v1'+r.signedURL,s:F[r.path],x:now+36e6}};
+const sign1=async p=>API+'/storage/v1'+(await call('POST','/storage/v1/object/sign/panel/'+p,{expiresIn:7200})).signedURL;
+const quiet=()=>!cur&&!move&&!$('#sheet').classList.contains('on');
+let pulling=false;const pull=async()=>{if(pulling||!A)return;pulling=true;try{const w=wr,[s,q]=await Promise.all([rest('GET','mac_state?select=updated_at'),rest('GET','edits?select=id,data')]);if(!A)return;const first=!M;let ch=false;
+ if(!s[0]){if(!M)wait('Bu hesaba bağlı veri yok.');return}
+ if(s[0].updated_at!==stamp){const f=await rest('GET','mac_state?select=data,updated_at');M=f[0].data;stamp=f[0].updated_at;ch=true}
+ await sign().catch(()=>{});
+ if(!w&&!wr){const N=Object.fromEntries(q.map(x=>[x.id,x.data]));if(JSON.stringify(N)!==JSON.stringify(ED)){ED=N;ch=true}}
+ if(first)draw();else if(ch&&quiet())draw(true)}catch(e){if(A&&!M)wait('Bağlanamadım. İnternetini kontrol et, kendiliğinden yeniden dener.')}finally{pulling=false}};
+const wait=t=>{const w=$('#wait');if(w)w.textContent=t};
+const login=(t='',up=false)=>{M=null;ED={};SG={};stamp='';cur=null;move=null;off();$('#room').innerHTML='';$('#room').classList.remove('on');document.body.style.overflow='';amb('');$('#bar').classList.remove('on');document.body.classList.add('out');
+ $('#m').innerHTML=`<form id="in"><img src="icon.png" alt=""><h1>Kanal Paneli</h1><input id="em" type="email" autocomplete="username" autocapitalize="off" placeholder="E-posta" aria-label="E-posta" required><input id="pw" type="password" autocomplete="${up?'new-password':'current-password'}" placeholder="${up?'Yeni şifre, en az 12 karakter':'Şifre'}" aria-label="Şifre" ${up?'minlength="12"':''} required><button class="btn main wide">${up?'Hesabı aç':'Giriş yap'}</button><p class="dim" id="ims" role="status">${E(t)}</p><button type="button" class="btn wide" id="sw">${up?'Hesabım var':'İlk kez: hesap aç'}</button></form>`;
+ $('#sw').onclick=()=>login('',!up);
+ $('#in').onsubmit=async e=>{e.preventDefault();const b=e.submitter||$('#in .main'),email=$('#em').value.trim(),password=$('#pw').value;b.disabled=true;$('#ims').textContent='Bekle…';
+  try{if(up){const j=await auth('signup',{email,password});if(j.access_token){keep(j);start()}else login('Sana bir e-posta geldi. Oradaki linke dokun, sonra burada giriş yap.')}else{keep(await auth('token?grant_type=password',{email,password}));start()}}
+  catch(x){b.disabled=false;$('#ims').textContent=up?(x.status===500||x.status===422?'Hesap açma şu an kapalı ya da şifre uygun değil.':'Olmadı, biraz sonra yeniden dene.'):x.message==='email_not_confirmed'?'Önce e-postadaki linke dokun.':x.status===400?'E-posta ya da şifre yanlış.':'Giriş olmadı, biraz sonra yeniden dene.'}}};
+const out=async()=>{const t=A?.a;keep(null);login();if(t)fetch(API+'/auth/v1/logout?scope=local',{method:'POST',headers:{apikey:PUB,authorization:'Bearer '+t}}).catch(()=>{})};
+const start=()=>{document.body.classList.remove('out');$('#m').innerHTML='<h1>Kanal Paneli</h1><p class="dim" style="margin-top:10px" id="wait">Yükleniyor…</p>';nav();pull()};
+if(top!==self)document.body.textContent='';else{A?start():login();setInterval(()=>{if(document.visibilityState==='visible')pull()},20000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')pull()})}
+setInterval(()=>{if(M&&!cur&&!move&&!$('#sheet').classList.contains('on')&&document.visibilityState==='visible')draw(true)},60000);
+}</script></body></html>
