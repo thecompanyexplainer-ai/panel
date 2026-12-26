@@ -1,0 +1,1 @@
+{"name": "Kanal Paneli", "short_name": "Kanal Paneli", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#0b0c10", "theme_color": "#0b0c10", "icons": [{"src": "icon.png", "sizes": "180x180", "type": "image/png"}]}
